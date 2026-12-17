@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #re-idea { left: 96px; top: 320px; width: 900px; padding: 28px 32px; }
+    #re-idea .l { font-family: var(--mono); font-size: 28px; color: var(--muted); margin-bottom: 10px; }
+    #re-typed { font-size: 44px; font-weight: 500; letter-spacing: -0.02em; white-space: nowrap; }
+    #re-typed span { display: inline-block; }
+    #re-steps { position: absolute; left: 96px; top: 520px; display: flex; flex-direction: column; gap: 20px; }
+    .rs { display: flex; align-items: center; gap: 20px; font-size: 40px; font-weight: 500; letter-spacing: -0.02em; }
+    .rs i { font-style: normal; width: 56px; height: 56px; border-radius: 28px; background: var(--ink); color: var(--card); display: grid; place-items: center; font-family: var(--mono); font-size: 28px; }
+    .rs.hf i { background: var(--accent); color: var(--ink); }
+    #re-p1 { left: 1040px; top: 300px; }
+    #re-p2 { left: 1460px; top: 340px; }
+  </style>
+  <div id="root" data-composition-id="reels" data-width="1920" data-height="1080">
+    <div id="re-wrap">
+      <div id="re-chip" class="chip"><span class="dot"></span><b>per idea</b>&nbsp;· video pipeline</div>
+      <div id="re-h" class="lead">My pipeline turns an idea into a video with HyperFrames</div>
+      <div id="re-idea" class="panel"><div class="l">Idea</div><div id="re-typed"><span>a</span><span>&nbsp;</span><span>l</span><span>i</span><span>g</span><span>h</span><span>t</span><span>h</span><span>o</span><span>u</span><span>s</span><span>e</span><span>&nbsp;</span><span>t</span><span>h</span><span>a</span><span>t</span><span>'</span><span>s</span><span>&nbsp;</span><span>s</span><span>e</span><span>c</span><span>r</span><span>e</span><span>t</span><span>l</span><span>y</span><span>&nbsp;</span><span>a</span><span>&nbsp;</span><span>d</span><span>i</span><span>c</span><span>e</span><span>&nbsp;</span><span>t</span><span>o</span><span>w</span><span>e</span><span>r</span></div></div>
+      <div id="re-steps">
+        <div id="rs1" class="rs"><i>1</i>Script and shots</div>
+        <div id="rs2" class="rs"><i>2</i>Scenes built in HTML</div>
+        <div id="rs3" class="rs hf"><i>3</i>Rendered by HyperFrames</div>
+      </div>
+      <div id="re-p1" class="phone"><video id="re-v1" class="clip" src="assets/dice_reel.mp4" data-start="2.09" data-duration="2.61" muted playsinline data-hf-media-start-basis="local"></video></div>
+      <div id="re-p2" class="phone"><video id="re-v2" class="clip" src="assets/shirt_reel.mp4" data-start="2.61" data-duration="2.09" muted playsinline data-hf-media-start-basis="local"></video></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#re-chip", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0);
+    tl.fromTo("#re-h", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.05);
+    tl.fromTo("#re-idea", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.15);
+    tl.fromTo("#re-typed span", { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: 0.021 }, 0.35);
+    ["#rs1", "#rs2", "#rs3"].forEach((id, i) =>
+      tl.fromTo(id, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 1.31 + i * 0.26));
+    tl.fromTo("#re-p1", { y: 800 }, { y: 0, duration: 0.45, ease: "back.out(1.2)" }, 2.09);
+    tl.fromTo("#re-p2", { y: 800 }, { y: 0, duration: 0.45, ease: "back.out(1.2)" }, 2.61);
+    tl.to("#re-wrap", { x: -160, opacity: 0, duration: 0.15, ease: "power2.in" }, 4.54);
+    window.__timelines["reels"] = tl;
+  </script>
+</template>

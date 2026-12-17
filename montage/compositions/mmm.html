@@ -1,0 +1,32 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .win { position: absolute; background: #fff; }
+    .win .bar { height: 56px; background: var(--raised); font-family: var(--mono); font-size: 28px; color: var(--muted); padding: 10px 24px; white-space: nowrap; }
+    .win .pg { position: absolute; left: 0; top: 56px; right: 0; bottom: 0; overflow: hidden; }
+    .win .pg img { width: 100%; display: block; }
+    #mm-a { left: 96px; top: 300px; width: 1000px; height: 700px; }
+    #mm-b { left: 880px; top: 340px; width: 944px; height: 660px; box-shadow: 0 24px 60px rgba(31,27,22,0.18); }
+  </style>
+  <div id="root" data-composition-id="mmm" data-width="1920" data-height="1080">
+    <div id="mm-wrap">
+      <div id="mm-chip" class="chip"><span class="dot"></span><b>lead engineer</b>&nbsp;· MyMoneyMove</div>
+      <div id="mm-h" class="lead">Lead engineer of MyMoneyMove, my sister's brand</div>
+      <div id="mm-a" class="win panel"><div class="bar">Workshop site</div>
+        <div class="pg" data-layout-allow-overflow><img id="mm-ia" src="assets/mmm.png" alt="MyMoneyMove workshop site" /></div></div>
+      <div id="mm-b" class="win panel"><div class="bar">Money app</div>
+        <div class="pg" data-layout-allow-overflow><img id="mm-ib" src="assets/money_app.png" alt="MyMoneyMove money app" /></div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#mm-chip", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0);
+    tl.fromTo("#mm-h", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.05);
+    tl.fromTo("#mm-a", { opacity: 0, x: -120 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0);
+    tl.fromTo("#mm-b", { opacity: 0, y: 160, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.3)" }, 0.52);
+    tl.fromTo("#mm-ia", { y: 0 }, { y: -2200, duration: 2.2, ease: "power2.inOut" }, 0.6);
+    tl.fromTo("#mm-ib", { y: 0 }, { y: -560, duration: 1.6, ease: "power2.inOut" }, 1.2);
+    tl.to("#mm-wrap", { x: -160, opacity: 0, duration: 0.15, ease: "power2.in" }, 2.98);
+    window.__timelines["mmm"] = tl;
+  </script>
+</template>

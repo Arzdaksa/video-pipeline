@@ -1,0 +1,45 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #sh-row { position: absolute; left: 96px; top: 300px; display: flex; gap: 32px; }
+    .st { position: relative; width: 408px; height: 380px; }
+    .st .img { position: absolute; left: 0; top: 0; width: 408px; height: 272px; object-fit: cover; }
+    .st .body { position: absolute; left: 0; top: 0; width: 408px; height: 272px; background: var(--raised); display: flex; flex-direction: column; justify-content: center; padding: 0 32px; gap: 16px; }
+    .st .lab { position: absolute; left: 24px; bottom: 26px; right: 24px; font-size: 34px; font-weight: 500; letter-spacing: -0.02em; white-space: nowrap; }
+    .st .lab i { font-style: normal; font-family: var(--mono); font-size: 28px; color: var(--accent-ink); margin-right: 12px; }
+    #sh-typed { font-size: 44px; font-weight: 500; letter-spacing: -0.02em; white-space: nowrap; }
+    #sh-typed span { display: inline-block; }
+    .ok { font-family: var(--mono); font-size: 30px; color: var(--ink); }
+    .ok b { color: var(--ok); font-weight: 400; margin-right: 10px; }
+    #sh-made { position: absolute; left: 96px; top: 724px; display: flex; gap: 12px; }
+    .th { width: 156px; height: 117px; border-radius: 12px; background: url(assets/renders_sheet.jpg) #efebe5; background-size: 780px 234px; }
+    #sh-count { position: absolute; left: 96px; top: 872px; font-size: 40px; font-weight: 500; letter-spacing: -0.02em; }
+    #sh-count span { color: var(--accent-ink); }
+  </style>
+  <div id="root" data-composition-id="shop" data-width="1920" data-height="1080">
+    <div id="sh-wrap">
+      <div id="sh-chip" class="chip"><span class="dot"></span><b>10:00 daily</b>&nbsp;· 3D modeling pipeline</div>
+      <div id="sh-h" class="lead">Idea in, 3D product for sale out</div>
+      <div id="sh-row">
+        <div id="st1" class="st panel"><div class="body"><div id="sh-typed"><span>c</span><span>l</span><span>i</span><span>p</span><span>p</span><span>e</span><span>r</span><span>&nbsp;</span><span>g</span><span>u</span><span>a</span><span>r</span><span>d</span><span>&nbsp;</span><span>r</span><span>a</span><span>c</span><span>k</span></div></div><div class="lab"><i>1</i>Idea</div></div>
+        <div id="st2" class="st panel"><img class="img" src="assets/guard_rack.jpg" alt="Fusion 360 render" /><div class="lab"><i>2</i>Modeled in Fusion 360</div></div>
+        <div id="st3" class="st panel"><img class="img" src="assets/barber.jpg" alt="Real-life photo" /><div class="lab"><i>3</i>Real-life photo</div></div>
+        <div id="st4" class="st panel"><div class="body"><div class="ok"><b>✓</b>Etsy</div><div class="ok"><b>✓</b>Cults3D</div></div><div class="lab"><i>4</i>Priced and listed</div></div>
+      </div>
+      <div id="sh-made"><div class="th" style="background-position:-0px -0px"></div><div class="th" style="background-position:-156px -0px"></div><div class="th" style="background-position:-312px -0px"></div><div class="th" style="background-position:-468px -0px"></div><div class="th" style="background-position:-624px -0px"></div><div class="th" style="background-position:-0px -117px"></div><div class="th" style="background-position:-156px -117px"></div><div class="th" style="background-position:-312px -117px"></div><div class="th" style="background-position:-468px -117px"></div><div class="th" style="background-position:-624px -117px"></div></div>
+      <div id="sh-count"><span>10 products</span> made this way so far</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#sh-chip", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0);
+    tl.fromTo("#sh-h", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.05);
+    ["#st1", "#st2", "#st3", "#st4"].forEach((id, i) =>
+      tl.fromTo(id, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.4)" }, 0.52 + i * 0.5225));
+    tl.fromTo("#sh-typed span", { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: 0.025 }, 0.62);
+    tl.fromTo("#sh-made .th", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out", stagger: 0.045 }, 2.61);
+    tl.fromTo("#sh-count", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 2.61);
+    tl.to("#sh-wrap", { x: -160, opacity: 0, duration: 0.15, ease: "power2.in" }, 5.06);
+    window.__timelines["shop"] = tl;
+  </script>
+</template>

@@ -1,0 +1,26 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #ou { position: absolute; left: 0; right: 0; top: 190px; text-align: center; }
+    #ou-me { width: 260px; height: 260px; border-radius: 130px; object-fit: cover; display: block; margin: 0 auto 40px; box-shadow: 0 16px 40px rgba(31,27,22,0.16); }
+    #ou-name { font-size: 132px; font-weight: 500; letter-spacing: -0.045em; line-height: 1; }
+    #ou-line { margin-top: 24px; font-size: 48px; color: var(--ink2); letter-spacing: -0.02em; }
+    #ou-link { margin-top: 36px; }
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1920" data-height="1080">
+    <div id="ou">
+      <img id="ou-me" src="assets/me.jpg" alt="Arz Daksa" />
+      <div id="ou-name">Arz Daksa</div>
+      <div id="ou-line">I build machines that do real work</div>
+      <div id="ou-link" class="tag"><span class="dot"></span><b>arzdaksa.github.io</b> · open to internships</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ou-me", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 0);
+    tl.fromTo("#ou-name", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.53);
+    tl.fromTo("#ou-line", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 1.05);
+    tl.fromTo("#ou-link", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 1.58);
+    window.__timelines["outro"] = tl;
+  </script>
+</template>
